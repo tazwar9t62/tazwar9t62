@@ -1,8 +1,8 @@
 <picture>
-  <source media="(prefers-reduced-motion: reduce) and (max-width: 767px)" srcset="https://raw.githubusercontent.com/tazwar9t62/tazwar9t62/main/assets/workbench-mobile-still.svg">
-  <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/tazwar9t62/tazwar9t62/main/assets/workbench-still.svg">
-  <source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/tazwar9t62/tazwar9t62/main/assets/workbench-mobile.svg">
-  <img src="https://raw.githubusercontent.com/tazwar9t62/tazwar9t62/main/assets/workbench.svg" width="1120" alt="Tazwar, Software Engineer in Japan. A rubber duck nods atop a retro computer. Excellent listener. Zero PRs.">
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 767px)" srcset="https://raw.githubusercontent.com/tazwar9t62/tazwar9t62/4a3179f19b85563f1642b0319d0a000332f2b5fa/assets/workbench-mobile-still.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/tazwar9t62/tazwar9t62/4a3179f19b85563f1642b0319d0a000332f2b5fa/assets/workbench-still.svg">
+  <source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/tazwar9t62/tazwar9t62/4a3179f19b85563f1642b0319d0a000332f2b5fa/assets/workbench-mobile.svg">
+  <img src="https://raw.githubusercontent.com/tazwar9t62/tazwar9t62/4a3179f19b85563f1642b0319d0a000332f2b5fa/assets/workbench.svg" width="1120" alt="Tazwar, Software Engineer in Japan. A rubber duck nods atop a retro computer. Excellent listener. Zero PRs.">
 </picture>
 
 I’m a full-stack software engineer with seven years of experience building web and mobile products. I’ve built AI-assisted caption tools, publishing workflows and the APIs that connect them. I like being able to follow a bug all the way from a button tap to a server log.
