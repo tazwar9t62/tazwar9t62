@@ -30,8 +30,8 @@ root.attrib.update(width="512", height="552", viewBox="0 0 512 552")
 
 layout = {
     "place": {"transform": "translate(26 23) scale(.9)"},
-    "signature": {"transform": "translate(23 120)", "font-size": "68"},
-    "position": {"x": "27", "y": "159", "font-size": "25"},
+    "signature": {"transform": "translate(23 134)", "font-size": "101"},
+    "position": {"x": "27", "y": "176", "font-size": "30"},
     "desk": {"transform": "translate(6 180) scale(.92)"},
     "caption": {"transform": "translate(348 200) scale(.94)"},
 }
@@ -40,12 +40,6 @@ for element_id, attributes in layout.items():
     if element is None:
         raise ValueError(f"Missing header element {element_id}")
     element.attrib.update(attributes)
-
-# Join the two lines with a normal word space at the narrower type size.
-signature = root.find(".//*[@id='signature']")
-first_name, last_name = signature
-first_name.text = f"{first_name.text} {last_name.text}"
-signature.remove(last_name)
 
 write_svg(root, "workbench-mobile.svg")
 write_still(root, "workbench-mobile-still.svg")

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="512" height="552" viewBox="0 0 512 552" role="img" aria-labelledby="title description">
-  <title id="title">MD Tazwar Islam · Senior Software Engineer</title>
-  <desc id="description">A workbench in Sapporo, Japan. A golden rubber duck nods on a mint-green terminal as snow falls over the mountains on its screen. Excellent listener. Zero PRs.</desc>
+  <title id="title">Tazwar · Software Engineer</title>
+  <desc id="description">A workbench in Japan. A golden rubber duck sits on a mint-green terminal. Snowy mountains fill its screen. Excellent listener. Zero PRs.</desc>
   <metadata>Display lettering uses an embedded Latin subset of Bricolage Grotesque.
 Copyright 2022 The Bricolage Grotesque Project Authors (https://github.com/ateliertriay/bricolage)
 
@@ -435,12 +435,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   </g>
   <g id="place" transform="translate(26 23) scale(.9)">
     <use href="#north-star" color="#9c4a2c" />
-    <text x="46" y="23" class="location" font-size="18">SAPPORO, JAPAN</text>
+    <text x="46" y="23" class="location" font-size="18">JAPAN</text>
   </g>
-  <g id="signature" transform="translate(23 120)" class="name" font-size="68">
-    <text id="name-first">MD Tazwar Islam</text>
-    </g>
-  <text id="position" x="27" y="159" class="role" font-size="25">Senior Software Engineer</text>
+  <text id="signature" transform="translate(23 134)" class="name" font-size="101">Tazwar</text>
+  <text id="position" x="27" y="176" class="role" font-size="30">Software Engineer</text>
   <g id="caption" transform="translate(348 200) scale(.94)">
     <path fill="none" stroke="#607866" stroke-width="1.4" d="M-48 36l21-22h17" />
     <text class="aside" font-size="19"><tspan x="0" y="6">Excellent listener.</tspan><tspan x="0" dy="23">Zero PRs.</tspan></text>
