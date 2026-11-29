@@ -1,60 +1,34 @@
-<h1 align="center">MD Tazwar Islam</h1>
-<h3 align="center">Software Engineer · Sapporo, Japan 🇯🇵</h3>
+<picture>
+  <source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/tazwar9t62/tazwar9t62/main/assets/workbench-mobile.svg">
+  <img src="https://raw.githubusercontent.com/tazwar9t62/tazwar9t62/main/assets/workbench.svg" width="1120" alt="MD Tazwar Islam, Senior Software Engineer in Sapporo, Japan. A rubber duck nods atop a retro computer. Excellent listener. Zero PRs.">
+</picture>
 
-<p align="center">
-  Building scalable products across AI, Web, Mobile, and high-traffic platforms.
-</p>
+I’m a frontend-focused full-stack engineer with seven years of experience building web and mobile products. I like following a slow interaction all the way from the React component to the database query behind it.
 
----
+[Portfolio](https://www.tazwar.me) · [LinkedIn](https://linkedin.com/in/tazwar9t6) · [Writing](https://dev.to/tazwar9t6) · [X](https://x.com/tazwar_96)
 
-### 👨‍💻 About Me
+## I write the commits. This guy eats the evidence.
 
-- 💼 6+ years of experience in **product engineering & frontend architecture**
-- ⚛️ Specialized in **React, Next.js, TypeScript, React Native**
-- 🧠 Focused on **performance, scalable UI systems, and clean architecture**
-- 🚀 Worked on **AI platforms, social apps, recruitment systems, and high-traffic media (280M+ monthly users)**
-- 👥 Led and mentored **frontend teams** in Japanese product environments
-- 🌏 Based in **Sapporo, Japan**, working with local & distributed teams
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/tazwar9t62/tazwar9t62/profile-snake/assets/snake-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/tazwar9t62/tazwar9t62/profile-snake/assets/snake.svg">
+  <img src="https://raw.githubusercontent.com/tazwar9t62/tazwar9t62/profile-snake/assets/snake.svg" width="880" alt="A snake eating the squares of my GitHub contribution calendar, refreshed daily.">
+</picture>
 
----
+## On my workbench
 
-### 🧱 Tech Stack
+**Frontend architecture** is my specialty. I work mostly in TypeScript, React and Next.js, with React Native on mobile. Storybook helps me work through component states, and Playwright tests the paths between them.
 
-**Frontend**
-React · Next.js · TypeScript · React Native · SSR · Performance Optimization  
+**Behind the UI**, I build APIs with Node.js, NestJS and PostgreSQL. I use Claude Code and OpenAI Codex to debug, refactor and write tests. I review what ships.
 
-**Backend**
-Node.js · NestJS · GraphQL · REST APIs  
+<details>
+<summary><strong>The serious version. The duck insisted.</strong></summary>
 
-**Infra & Tools**
-AWS · Docker · CI/CD · GitHub Actions · Xcode Cloud  
+- **Frontend leadership.** I led a three-person frontend team, myself included. I worked with product and design to turn requirements into reusable interfaces, shaped the frontend architecture, integrated APIs and reviewed code.
+- **Recruitment and research.** I built bilingual recruitment interfaces and improved page speed and SEO. On research applications, I worked across the stack on reminders, data exports, accessibility and production monitoring.
+- **Social publishing.** I built scheduling workflows and AI-assisted captions, integrated third-party APIs and helped people reconnect their accounts when access tokens expired.
+- **Digital media and operations.** I tuned React rendering, server-side rendering and caching for high-traffic pages. After release, I used Grafana and Cloudflare logs to investigate production behavior.
 
----
+</details>
 
-### 🌐 Portfolio
-
-👉 https://www.tazwar.me  
-
----
-
-### 🤝 Connect
-
-<p>
-  <a href="https://linkedin.com/in/tazwar9t6">LinkedIn</a> ·
-  <a href="https://github.com/tazwar9t62">GitHub</a> ·
-  <a href="https://dev.to/tazwar9t6">Dev.to</a> ·
-  <a href="https://x.com/tazwar_96">X</a>
-</p>
-
----
-
-
-### 📊 GitHub Stats
-
-<p align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=tazwar9t62&show_icons=true&theme=tokyonight&hide_border=true" />
-</p>
-
-<p align="center">
-  <img src="https://github-readme-stats.vercel.app/api/top-langs?username=tazwar9t62&layout=compact&theme=tokyonight&hide_border=true" />
-</p>
+Got a good bug story? Pull up a chair. [Say hello on LinkedIn →](https://linkedin.com/in/tazwar9t6)
