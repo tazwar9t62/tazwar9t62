@@ -14,8 +14,36 @@ I’m a full-stack software engineer with seven years of experience building web
 Seven questions from my work and my writing. A different one opens each day in Japan. Pick a question or use **Next →** to turn the page.
 
 <!-- skills-carousel:start -->
-<!-- card:delivery -->
+<!-- card:agents -->
 <details name="skills" open>
+<summary><strong>Agent harnesses</strong> · Who gets to press Publish?</summary>
+
+<p id="case-agents"><code>approved draft v2 → edited draft v3</code></p>
+
+I’ve built AI-assisted caption and scheduling features. For an agent harness, I’d checkpoint the approved draft version and destination, then enforce that approval in the publish tool. My eval would edit the caption and resume the run. The trace should show the agent asking again before it makes a publish call.
+
+**In play** · LLM APIs, typed tool calls, scoped permissions, agent evaluation. [How I evaluate agent behavior](https://www.tazwar.me/blogs/agent-evaluation-becoming-ci-for-ai-products)
+
+[← Previous](#user-content-case-operations) · 1 of 7 · [Next →](#user-content-case-retrieval)
+
+</details>
+
+<!-- card:retrieval -->
+<details name="skills">
+<summary><strong>Agentic RAG</strong> · The citation is real. Is it the right one?</summary>
+
+<p id="case-retrieval"><code>right paragraph → expired policy</code></p>
+
+For retrieval-augmented generation, I’d filter by access and effective date before hybrid retrieval and reranking. The agent gets one query rewrite if the evidence is thin, then it has to surface the gap. I’d score retrieval and grounding separately. Did the search find the policy in force? Does that passage actually support the answer?
+
+**In play** · Context engineering, keyword and vector search, retrieval recall, answer grounding. [How I think about context](https://www.tazwar.me/blogs/context-engineering-replacing-prompt-engineering)
+
+[← Previous](#user-content-case-agents) · 2 of 7 · [Next →](#user-content-case-delivery)
+
+</details>
+
+<!-- card:delivery -->
+<details name="skills">
 <summary><strong>Event delivery</strong> · The request timed out. Did the post go live?</summary>
 
 <p id="case-delivery"><code>publish → timeout → retry?</code></p>
@@ -81,34 +109,6 @@ I’ve supported reminder workflows from staging through production. I’d follo
 **In play** · Cloudflare Workers, PostgreSQL, Resend, Grafana, structured logs.
 
 [← Previous](#user-content-case-mobile) · 7 of 7 · [Next →](#user-content-case-agents)
-
-</details>
-
-<!-- card:agents -->
-<details name="skills">
-<summary><strong>Agent harnesses</strong> · Who gets to press Publish?</summary>
-
-<p id="case-agents"><code>approved draft v2 → edited draft v3</code></p>
-
-I’ve built AI-assisted caption and scheduling features. For an agent harness, I’d checkpoint the approved draft version and destination, then enforce that approval in the publish tool. My eval would edit the caption and resume the run. The trace should show the agent asking again before it makes a publish call.
-
-**In play** · LLM APIs, typed tool calls, scoped permissions, agent evaluation. [How I evaluate agent behavior](https://www.tazwar.me/blogs/agent-evaluation-becoming-ci-for-ai-products)
-
-[← Previous](#user-content-case-operations) · 1 of 7 · [Next →](#user-content-case-retrieval)
-
-</details>
-
-<!-- card:retrieval -->
-<details name="skills">
-<summary><strong>Agentic RAG</strong> · The citation is real. Is it the right one?</summary>
-
-<p id="case-retrieval"><code>right paragraph → expired policy</code></p>
-
-For retrieval-augmented generation, I’d filter by access and effective date before hybrid retrieval and reranking. The agent gets one query rewrite if the evidence is thin, then it has to surface the gap. I’d score retrieval and grounding separately. Did the search find the policy in force? Does that passage actually support the answer?
-
-**In play** · Context engineering, keyword and vector search, retrieval recall, answer grounding. [How I think about context](https://www.tazwar.me/blogs/context-engineering-replacing-prompt-engineering)
-
-[← Previous](#user-content-case-agents) · 2 of 7 · [Next →](#user-content-case-delivery)
 
 </details>
 <!-- skills-carousel:end -->
