@@ -2,7 +2,7 @@ name: Refresh contribution snake
 
 on:
   schedule:
-    - cron: '17 15 * * *' # 00:17 in Sapporo
+    - cron: '17 15 * * *' # 00:17 JST in Japan
   workflow_dispatch:
 
 permissions:
@@ -15,15 +15,53 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - name: Generate both palettes from the owner's contribution calendar
-        uses: Platane/snk/svg-only@d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3
+        uses: Platane/snk@d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
             generated/snake.svg?palette=github-light&color_snake=#ab520d&color_dots=#edf2f3,#b5d6d6,#72b3b4,#3e858c,#215763
             generated/snake-dark.svg?palette=github-dark&color_snake=#ffb955&color_dots=#1b2a38,#294b59,#38727d,#65aaa8,#acf0d9
+            generated/snake.gif?palette=github-light&color_background=#ffffff&color_snake=#ab520d&color_dots=#edf2f3,#b5d6d6,#72b3b4,#3e858c,#215763
+            generated/snake-dark.gif?palette=github-dark&color_background=#0d1117&color_snake=#ffb955&color_dots=#1b2a38,#294b59,#38727d,#65aaa8,#acf0d9
+
+      - name: Check that each GIF plays and loops
+        shell: bash
+        run: |
+          # Copy the container's output into runner-owned files for post-processing.
+          mkdir verified
+          cp generated/{snake,snake-dark}.{gif,svg} verified/
+          cat > "$RUNNER_TEMP/check-gifs.go" <<'GO'
+          package main
+
+          import (
+              "fmt"
+              "image/gif"
+              "os"
+          )
+
+          func main() {
+              for _, path := range os.Args[1:] {
+                  file, err := os.Open(path)
+                  if err != nil {
+                      panic(err)
+                  }
+                  animation, err := gif.DecodeAll(file)
+                  file.Close()
+                  if err != nil {
+                      panic(err)
+                  }
+                  width, height := animation.Config.Width, animation.Config.Height
+                  if width <= 0 || height <= 0 || len(animation.Image) < 2 || animation.LoopCount != 0 {
+                      panic(fmt.Sprintf("%s must contain a nonempty, infinitely looping animation", path))
+                  }
+                  fmt.Printf("%s: %d × %d, %d frames, infinite loop\n", path, width, height, len(animation.Image))
+              }
+          }
+          GO
+          go run "$RUNNER_TEMP/check-gifs.go" verified/snake.gif verified/snake-dark.gif
 
       - name: Verify the SVGs and create still frames
         shell: python
@@ -33,7 +71,7 @@ jobs:
 
           svg = "{http://www.w3.org/2000/svg}"
           for name in ("snake.svg", "snake-dark.svg"):
-              path = Path("generated") / name
+              path = Path("verified") / name
               source = path.read_text(encoding="utf-8")
               root = ET.fromstring(source)
               style = root.find(f"{svg}style")
@@ -55,7 +93,7 @@ jobs:
         with:
           path: publication
 
-      - name: Commit changed SVGs to the output branch
+      - name: Commit changed images to the output branch
         working-directory: publication
         shell: bash
         run: |
@@ -70,8 +108,8 @@ jobs:
           fi
 
           mkdir -p assets
-          for file in snake.svg snake-dark.svg snake-still.svg snake-dark-still.svg; do
-            cp "../generated/$file" "assets/$file"
+          for file in snake.gif snake-dark.gif snake.svg snake-dark.svg snake-still.svg snake-dark-still.svg; do
+            cp "../verified/$file" "assets/$file"
             git add -- "assets/$file"
           done
           if git diff --cached --quiet; then
