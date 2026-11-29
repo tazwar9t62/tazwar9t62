@@ -1,4 +1,4 @@
-"""Feature one of the README's Markdown skill panels for the current day in Japan."""
+"""Rotate the first skill card in the README table for the current day in Japan."""
 
 import argparse
 from datetime import date, datetime
@@ -11,12 +11,10 @@ START = "<!-- skills-carousel:start -->"
 END = "<!-- skills-carousel:end -->"
 SUNDAY_FIRST = ("agents", "retrieval", "delivery", "data", "web", "mobile", "operations")
 CARD = re.compile(
-    r"^<!-- card:(?P<id>[a-z0-9]+(?:-[a-z0-9]+)*) -->[ \t]*\r?\n"
-    r"(?P<tag><details(?:[ \t]+[^>\r\n]*)?>)"
-    r".*?^</details>[ \t]*(?=\r?$)",
+    r"^[ \t]*<!-- card:(?P<id>[a-z0-9]+(?:-[a-z0-9]+)*) -->[ \t]*\r?\n"
+    r"[ \t]*<td(?:\s+[^>]*)?>.*?</td>[ \t]*(?=\r?$)",
     re.MULTILINE | re.DOTALL,
 )
-ATTRIBUTE = re.compile(r"""[ \t]+([^\s=>]+)(?:[ \t]*=[ \t]*(?:"[^"]*"|'[^']*'|[^\s>]+))?""")
 
 
 def feature_panel(readme, day, requested):
@@ -28,9 +26,10 @@ def feature_panel(readme, day, requested):
         raise ValueError("The skills-carousel markers are out of order")
 
     cards = list(CARD.finditer(region))
-    markers = re.findall(r"^<!-- card:", region, re.MULTILINE)
-    if not cards or len(cards) != len(markers) or CARD.sub("", region).strip():
-        raise ValueError("Each panel needs its own card marker and complete <details> block")
+    markers = re.findall(r"^[ \t]*<!-- card:", region, re.MULTILINE)
+    cells = re.findall(r"<td(?=\s|>)", region)
+    if not cards or len(cards) != len(markers) or len(cards) != len(cells) or CARD.sub("", region).strip():
+        raise ValueError("Each skill card needs its own marker and complete <td> cell")
     ids = sorted(card["id"] for card in cards)
     if len(set(ids)) != len(cards):
         raise ValueError("Each panel must have a unique card ID")
@@ -41,19 +40,13 @@ def feature_panel(readme, day, requested):
     if selected not in ids:
         raise ValueError(f"Unknown card {selected!r}. Choose from {', '.join(ids)}")
 
-    # Keep the authored circular sequence so each panel's previous/next links stay valid.
+    # Rotate whole cells, keeping the authored sequence and the whitespace between slots.
     index = next(i for i, card in enumerate(cards) if card["id"] == selected)
     ordered = cards[index:] + cards[:index]
     parts = [before, START]
     end = 0
     for slot, card in zip(cards, ordered):
-        tag = card["tag"]
-        if card["id"] == selected:
-            if not any(attr[1].lower() == "open" for attr in ATTRIBUTE.finditer(tag)):
-                tag = tag[:-1] + " open>"
-        else:
-            tag = ATTRIBUTE.sub(lambda attr: "" if attr[1].lower() == "open" else attr[0], tag)
-        parts.extend((region[end:slot.start()], card[0].replace(card["tag"], tag, 1)))
+        parts.extend((region[end:slot.start()], card[0]))
         end = slot.end()
     parts.extend((region[end:], END, after))
     return selected, "".join(parts)

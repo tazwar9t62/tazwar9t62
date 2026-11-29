@@ -1,120 +1,69 @@
 <picture>
-  <source media="(prefers-reduced-motion: reduce) and (max-width: 767px)" srcset="https://raw.githubusercontent.com/tazwar9t62/tazwar9t62/4a3179f19b85563f1642b0319d0a000332f2b5fa/assets/workbench-mobile-still.svg">
-  <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/tazwar9t62/tazwar9t62/4a3179f19b85563f1642b0319d0a000332f2b5fa/assets/workbench-still.svg">
-  <source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/tazwar9t62/tazwar9t62/4a3179f19b85563f1642b0319d0a000332f2b5fa/assets/workbench-mobile.svg">
-  <img src="https://raw.githubusercontent.com/tazwar9t62/tazwar9t62/4a3179f19b85563f1642b0319d0a000332f2b5fa/assets/workbench.svg" width="1120" alt="Tazwar, Software Engineer in Japan. A rubber duck nods atop a retro computer. Excellent listener. Zero PRs.">
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 767px)" srcset="https://raw.githubusercontent.com/tazwar9t62/tazwar9t62/main/assets/cover-mobile-still.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/tazwar9t62/tazwar9t62/main/assets/cover-still.svg">
+  <source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/tazwar9t62/tazwar9t62/main/assets/cover-mobile.svg">
+  <img src="https://raw.githubusercontent.com/tazwar9t62/tazwar9t62/main/assets/cover.svg" width="1000" alt="Tazwar, Software Engineer in Japan. A small folded-paper duck sits beside the name.">
 </picture>
 
-I’m a full-stack software engineer with seven years of experience building web and mobile products. I’ve led engineering teams, written asynchronous Python APIs, and investigated why scheduled posts went out of order in an AI-assisted publishing workflow. That last one taught me to ask for the event timeline when someone says “the request succeeded.”
+I build full-stack web and mobile products. Over seven years I’ve led web teams, written async Python APIs, and traced AI-assisted posts from the first draft to the publishing queue.
 
-[Portfolio](https://www.tazwar.me) · [Blog](https://www.tazwar.me/blogs) · [LinkedIn](https://linkedin.com/in/tazwar9t6) · [X](https://x.com/tazwar_96)
+[Portfolio](https://www.tazwar.me) &ensp; [Blog](https://www.tazwar.me/blogs) &ensp; [LinkedIn](https://linkedin.com/in/tazwar9t6) &ensp; [X](https://x.com/tazwar_96)
 
-## What would you check first?
+## Engineering skills
 
-Seven questions from my work and my writing. A different one opens each day in Japan. Pick a question or use **Next →** to turn the page.
+[AI](#user-content-shelf-agents) · [RAG](#user-content-shelf-retrieval) · [Events](#user-content-shelf-delivery) · [APIs](#user-content-shelf-data) · [Web](#user-content-shelf-web) · [Mobile](#user-content-shelf-mobile) · [Ops](#user-content-shelf-operations)
 
+<table tabindex="0" aria-label="Engineering skills, scroll horizontally or choose a topic above"><tbody><tr>
 <!-- skills-carousel:start -->
-<!-- card:agents -->
-<details name="skills" open>
-<summary><strong>Agent harnesses</strong> · Who gets to press Publish?</summary>
-
-<p id="case-agents"><code>approved draft v2 → edited draft v3</code></p>
-
-I’ve built AI-assisted caption and scheduling features. For an agent harness, I’d checkpoint the approved draft version and destination, then enforce that approval in the publish tool. My eval would edit the caption and resume the run. The trace should show the agent asking again before it makes a publish call.
-
-**In play** · LLM APIs, typed tool calls, scoped permissions, agent evaluation. [How I evaluate agent behavior](https://www.tazwar.me/blogs/agent-evaluation-becoming-ci-for-ai-products)
-
-[← Previous](#user-content-case-operations) · 1 of 7 · [Next →](#user-content-case-retrieval)
-
-</details>
-
 <!-- card:retrieval -->
-<details name="skills">
-<summary><strong>Agentic RAG</strong> · The citation is real. Is it the right one?</summary>
-
-<p id="case-retrieval"><code>right paragraph → expired policy</code></p>
-
-For retrieval-augmented generation, I’d filter by access and effective date before hybrid retrieval and reranking. The agent gets one query rewrite if the evidence is thin, then it has to surface the gap. I’d score retrieval and grounding separately. Did the search find the policy in force? Does that passage actually support the answer?
-
-**In play** · Context engineering, keyword and vector search, retrieval recall, answer grounding. [How I think about context](https://www.tazwar.me/blogs/context-engineering-replacing-prompt-engineering)
-
-[← Previous](#user-content-case-agents) · 2 of 7 · [Next →](#user-content-case-delivery)
-
-</details>
-
+<td id="shelf-retrieval" width="264" valign="top">
+<h3>Agentic RAG</h3>
+<p>A real citation can still be stale. Filter by access and date, then score retrieval recall and answer grounding separately.</p>
+<p><samp>Hybrid&nbsp;retrieval&nbsp;·&nbsp;Reranking&nbsp;·&nbsp;RAG</samp></p>
+</td>
 <!-- card:delivery -->
-<details name="skills">
-<summary><strong>Event delivery</strong> · The request timed out. Did the post go live?</summary>
-
-<p id="case-delivery"><code>publish → timeout → retry?</code></p>
-
-I’ve investigated publishing-order and cache-state defects across queues and external APIs. A timeout only tells me our client stopped waiting. If the provider honors idempotency keys, I’d retry with the same key. Otherwise I’d record the outcome as unknown and reconcile it against the provider’s history before issuing another publish.
-
-**In play** · NestJS, Redis, Amazon SQS, EventBridge, webhooks. [Notes on workflow traces and replay](https://www.tazwar.me/blogs/autonomous-workflows-need-observability-more-than-personality)
-
-[← Previous](#user-content-case-retrieval) · 3 of 7 · [Next →](#user-content-case-data)
-
-</details>
-
+<td id="shelf-delivery" width="264" valign="top">
+<h3>Event delivery</h3>
+<p>A timeout can hide a successful post. I’d reconcile the result before sending the provider a second write.</p>
+<p><samp>Amazon&nbsp;SQS&nbsp;·&nbsp;EventBridge&nbsp;·&nbsp;Redis</samp></p>
+</td>
 <!-- card:data -->
-<details name="skills">
-<summary><strong>API contracts</strong> · You changed an earlier answer. Which choices still count?</summary>
-
-<p id="case-data"><code>new location → old station ID</code></p>
-
-I built async APIs for a branching questionnaire where each location determined the available stations. A station ID can be valid in the database and invalid for the current answer. I’d enforce that relationship on the server and test it by changing the location immediately before submitting.
-
-**In play** · FastAPI, Pydantic, async SQLAlchemy, PostgreSQL, Alembic.
-
-[← Previous](#user-content-case-delivery) · 4 of 7 · [Next →](#user-content-case-web)
-
-</details>
-
+<td id="shelf-data" width="264" valign="top">
+<h3>API contracts</h3>
+<p>A station ID can exist and still be wrong for the selected location. I test that relationship at the API boundary.</p>
+<p><samp>FastAPI&nbsp;·&nbsp;Pydantic&nbsp;·&nbsp;PostgreSQL</samp></p>
+</td>
 <!-- card:web -->
-<details name="skills">
-<summary><strong>Web architecture</strong> · Which URL owns the Japanese version?</summary>
-
-<p id="case-web"><code>one listing → two languages</code></p>
-
-On a bilingual recruitment platform, I built server-rendered pages, canonical routes, structured data and dynamic sitemaps. My regression test would warm the cache in one language, request the other, and compare the rendered copy, canonical URL and sitemap entry. All three should describe the same page.
-
-**In play** · Next.js, React, TypeScript, caching, technical SEO, Playwright.
-
-[← Previous](#user-content-case-data) · 5 of 7 · [Next →](#user-content-case-mobile)
-
-</details>
-
+<td id="shelf-web" width="264" valign="top">
+<h3>Web architecture</h3>
+<p>On bilingual sites, the rendered copy, canonical URL and sitemap entry should agree on which page you’re reading.</p>
+<p><samp>Next.js&nbsp;·&nbsp;TypeScript&nbsp;·&nbsp;Playwright</samp></p>
+</td>
 <!-- card:mobile -->
-<details name="skills">
-<summary><strong>Mobile releases</strong> · Who’s still running last month’s app?</summary>
-
-<p id="case-mobile"><code>new API → installed app</code></p>
-
-I’ve connected React Native screens to a GraphQL backend and supported releases through both app stores. The API can change today while a user keeps the old binary for weeks. Before retiring a field, I’d run the last released client’s queries against the new schema and check which versions still request it.
-
-**In play** · React Native, Apollo Client, NestJS, Xcode Cloud, fastlane.
-
-[← Previous](#user-content-case-web) · 6 of 7 · [Next →](#user-content-case-operations)
-
-</details>
-
+<td id="shelf-mobile" width="264" valign="top">
+<h3>Mobile releases</h3>
+<p>The backend can ship today. Last month’s app still needs its fields. I’d replay the old client’s queries before removing one.</p>
+<p><samp>React&nbsp;Native&nbsp;·&nbsp;GraphQL&nbsp;·&nbsp;fastlane</samp></p>
+</td>
 <!-- card:operations -->
-<details name="skills">
-<summary><strong>Production</strong> · The reminder job is green. Where’s the email?</summary>
-
-<p id="case-operations"><code>job finished ≠ email received</code></p>
-
-I’ve supported reminder workflows from staging through production. I’d follow one reminder from its scheduled time to the worker log, then to the email provider’s receipt. That distinguishes a scheduler that never fired from a delivery the provider accepted. Each finding sends the investigation to a different place.
-
-**In play** · Cloudflare Workers, PostgreSQL, Resend, Grafana, structured logs.
-
-[← Previous](#user-content-case-mobile) · 7 of 7 · [Next →](#user-content-case-agents)
-
-</details>
+<td id="shelf-operations" width="264" valign="top">
+<h3>Observability</h3>
+<p>A green job tells me the worker finished. To find a missing reminder, I follow its ID through to the email provider’s receipt.</p>
+<p><samp>Grafana&nbsp;·&nbsp;Cloudflare&nbsp;logs&nbsp;·&nbsp;Resend</samp></p>
+</td>
+<!-- card:agents -->
+<td id="shelf-agents" width="264" valign="top">
+<h3>Agent harnesses</h3>
+<p>An edited draft needs fresh approval. I’d bind the publish tool to the exact version the user signed off on.</p>
+<p><samp>Tool&nbsp;calls&nbsp;·&nbsp;Checkpoints&nbsp;·&nbsp;Evals</samp></p>
+</td>
 <!-- skills-carousel:end -->
+</tr></tbody></table>
+
+*Swipe or scroll sideways. The first card changes daily.*
 
 <details>
-<summary><strong>Browse the full skills index</strong></summary>
+<summary><strong>Full skills index</strong></summary>
 
 - **AI systems and development** · LLM API integration, conversational AI, Amazon Bedrock, agent harnesses, agentic workflows, tool calling, context engineering, retrieval-augmented generation (RAG), agent evaluation, Claude Code and OpenAI Codex.
 - **Languages and interfaces** · TypeScript, JavaScript, Python, Go, PHP, Dart, HTML and CSS. React, Next.js, Vue, Angular, Redux, Zustand, TanStack Query, Tailwind CSS, Sass/SCSS, Bootstrap, shadcn/ui, Ant Design, Chart.js and Webpack.
@@ -127,11 +76,10 @@ I’ve supported reminder workflows from staging through production. I’d follo
 
 </details>
 
-<details>
-<summary><strong>The serious version. The duck insisted.</strong></summary>
+### Selected writing
 
-I’ve led engineers through architecture decisions and code reviews while staying hands-on with the systems we shipped. My work includes modernizing a recruitment interface from Vue 2 to Vue 3, building research reminders and data exports across the stack, and supporting search, rendering performance and production fixes on high-traffic media sites.
+<p><samp>15 May 2026</samp> &ensp; <a href="https://www.tazwar.me/blogs/autonomous-workflows-need-observability-more-than-personality">Tracing a stalled workflow</a><br>
+<samp>22 Apr 2026</samp> &ensp; <a href="https://www.tazwar.me/blogs/agent-evaluation-becoming-ci-for-ai-products">Release tests for agents</a><br>
+<samp>02 Apr 2026</samp> &ensp; <a href="https://www.tazwar.me/blogs/context-engineering-replacing-prompt-engineering">Designing the context window</a></p>
 
-</details>
-
-Got a good bug story? Pull up a chair. [Say hello on LinkedIn →](https://linkedin.com/in/tazwar9t6)
+Have a good bug story? [Say hello on LinkedIn](https://linkedin.com/in/tazwar9t6).
