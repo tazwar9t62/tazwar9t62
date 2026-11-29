@@ -1,0 +1,80 @@
+name: Refresh contribution snake
+
+on:
+  schedule:
+    - cron: '17 15 * * *' # 00:17 in Sapporo
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-snake
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Generate both palettes from the owner's contribution calendar
+        uses: Platane/snk/svg-only@d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            generated/snake.svg?palette=github-light&color_snake=#ab520d&color_dots=#edf2f3,#b5d6d6,#72b3b4,#3e858c,#215763
+            generated/snake-dark.svg?palette=github-dark&color_snake=#ffb955&color_dots=#1b2a38,#294b59,#38727d,#65aaa8,#acf0d9
+
+      - name: Verify the SVGs and honor reduced motion
+        shell: python
+        run: |
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+
+          svg = "{http://www.w3.org/2000/svg}"
+          for name in ("snake.svg", "snake-dark.svg"):
+              path = Path("generated") / name
+              source = path.read_text(encoding="utf-8")
+              root = ET.fromstring(source)
+              style = root.find(f"{svg}style")
+              classes = [rect.get("class", "").split() for rect in root.iter(f"{svg}rect")]
+              if (root.tag != f"{svg}svg" or style is None or "@keyframes" not in (style.text or "")
+                      or not any("c" in names for names in classes)
+                      or not any("s" in names for names in classes)):
+                  raise ValueError(f"{name} is missing its animated contribution calendar")
+
+              # snk's base rules describe the full calendar and the snake's starting position.
+              pause = "@media (prefers-reduced-motion:reduce){*{animation:none!important}}"
+              source = source.replace("</style>", pause + "</style>", 1)
+              path.write_text(source, encoding="utf-8")
+
+      - name: Check out the repository for publishing
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: publication
+
+      - name: Commit changed SVGs to the output branch
+        working-directory: publication
+        shell: bash
+        run: |
+          set -euo pipefail
+          branch=profile-snake
+          remote_head=$(git ls-remote --heads origin "refs/heads/$branch")
+          if [[ -n "$remote_head" ]]; then
+            git fetch --depth=1 origin "refs/heads/$branch"
+            git switch --detach FETCH_HEAD
+          else
+            git switch --orphan "$branch"
+          fi
+
+          mkdir -p assets
+          cp ../generated/{snake,snake-dark}.svg assets/
+          git add -- assets/snake.svg assets/snake-dark.svg
+          if git diff --cached --quiet; then
+            echo "The published calendar is up to date."
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Refresh contribution snake'
+          git push origin "HEAD:refs/heads/$branch"
