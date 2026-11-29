@@ -1,4 +1,6 @@
 <picture>
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 767px)" srcset="https://raw.githubusercontent.com/tazwar9t62/tazwar9t62/main/assets/workbench-mobile-still.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/tazwar9t62/tazwar9t62/main/assets/workbench-still.svg">
   <source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/tazwar9t62/tazwar9t62/main/assets/workbench-mobile.svg">
   <img src="https://raw.githubusercontent.com/tazwar9t62/tazwar9t62/main/assets/workbench.svg" width="1120" alt="MD Tazwar Islam, Senior Software Engineer in Sapporo, Japan. A rubber duck nods atop a retro computer. Excellent listener. Zero PRs.">
 </picture>
@@ -10,6 +12,8 @@ I’m a frontend-focused full-stack engineer with seven years of experience buil
 ## I write the commits. This guy eats the evidence.
 
 <picture>
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/tazwar9t62/tazwar9t62/profile-snake/assets/snake-dark-still.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/tazwar9t62/tazwar9t62/profile-snake/assets/snake-still.svg">
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/tazwar9t62/tazwar9t62/profile-snake/assets/snake-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/tazwar9t62/tazwar9t62/profile-snake/assets/snake.svg">
   <img src="https://raw.githubusercontent.com/tazwar9t62/tazwar9t62/profile-snake/assets/snake.svg" width="880" alt="A snake eating the squares of my GitHub contribution calendar, refreshed daily.">

@@ -1,9 +1,6 @@
-"""Reflow the editable workbench.svg illustration for a narrow GitHub profile.
+"""Generate mobile and reduced-motion variants from the editable workbench.svg."""
 
-Run with Python 3 after editing the desktop header. Both published images are
-self-contained so GitHub can serve them as ordinary images.
-"""
-
+from copy import deepcopy
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
@@ -12,6 +9,23 @@ ET.register_namespace("", "http://www.w3.org/2000/svg")
 parser = ET.XMLParser(target=ET.TreeBuilder(insert_comments=True))
 tree = ET.parse(ASSETS / "workbench.svg", parser=parser)
 root = tree.getroot()
+
+
+def write_svg(element, filename):
+    svg_text = ET.tostring(element, encoding="unicode")
+    (ASSETS / filename).write_text(svg_text + "\n", encoding="utf-8")
+
+
+def write_still(element, filename):
+    still = deepcopy(element)
+    motion = still.find(".//*[@id='workbench-motion']")
+    if motion is None:
+        raise ValueError("The header has no workbench-motion stylesheet")
+    motion.text = ""
+    write_svg(still, filename)
+
+
+write_still(root, "workbench-still.svg")
 root.attrib.update(width="512", height="552", viewBox="0 0 512 552")
 
 layout = {
@@ -33,5 +47,5 @@ first_name, last_name = signature
 first_name.text = f"{first_name.text} {last_name.text}"
 signature.remove(last_name)
 
-mobile = ET.tostring(root, encoding="unicode")
-(ASSETS / "workbench-mobile.svg").write_text(mobile + "\n", encoding="utf-8")
+write_svg(root, "workbench-mobile.svg")
+write_still(root, "workbench-mobile-still.svg")

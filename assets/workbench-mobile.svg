@@ -137,7 +137,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <clipPath id="crt-glass"><path d="M29 33Q30 26 39 24Q111 16 178 24Q187 25 189 34Q195 82 188 120Q187 128 177 130Q111 138 42 130Q32 129 30 120Q25 79 29 33Z" /></clipPath>
     <pattern id="crt-raster" width="4" height="5" patternUnits="userSpaceOnUse"><path d="M0 0h4" stroke="#b8ebbb" stroke-width=".7" opacity=".23" /></pattern>
     <pattern id="crt-dots" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="1.2" cy="1.2" r=".85" fill="#194a40" opacity=".27" /></pattern>
-    <style>
+    <style id="workbench-motion">
       .crt-duck {transform-origin:286px 96px; animation:crt-nod 6.4s ease-in-out infinite}
       .crt-eye {transform-box:fill-box; transform-origin:center; animation:crt-blink 6.4s linear infinite}
       .crt-cursor {animation:crt-cursor 2s steps(1,end) infinite}
