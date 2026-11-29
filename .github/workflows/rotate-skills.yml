@@ -1,0 +1,52 @@
+name: Rotate featured skill
+
+on:
+  schedule:
+    - cron: '34 15 * * *' # 00:34 JST in Japan
+  workflow_dispatch:
+    inputs:
+      card:
+        description: 'Optional card ID (leave empty for the scheduled panel)'
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rotate-profile-skills
+  cancel-in-progress: false
+
+jobs:
+  rotate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    if: github.ref_name == github.event.repository.default_branch
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+
+      - name: Select the featured panel
+        env:
+          CARD: ${{ inputs.card }}
+        run: |
+          if [[ -n "$CARD" ]]; then
+            python3 scripts/rotate_skills.py --card "$CARD"
+          else
+            python3 scripts/rotate_skills.py
+          fi
+
+      - name: Publish the updated README
+        env:
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          if git diff --quiet -- README.md; then
+            echo "The selected panel is already featured."
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- README.md
+          git commit -m 'Rotate featured engineering skill'
+          git push origin "HEAD:refs/heads/$DEFAULT_BRANCH"
