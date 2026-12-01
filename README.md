@@ -15,12 +15,6 @@ I build full-stack web and mobile products. Over seven years I’ve led web team
 
 <table tabindex="0" aria-label="Engineering skills, scroll horizontally or choose a topic above"><tbody><tr>
 <!-- skills-carousel:start -->
-<!-- card:retrieval -->
-<td id="shelf-retrieval" width="264" valign="top">
-<h3>Agentic RAG</h3>
-<p>A real citation can still be stale. Filter by access and date, then score retrieval recall and answer grounding separately.</p>
-<p><samp>Hybrid&nbsp;retrieval&nbsp;·&nbsp;Reranking&nbsp;·&nbsp;RAG</samp></p>
-</td>
 <!-- card:delivery -->
 <td id="shelf-delivery" width="264" valign="top">
 <h3>Event delivery</h3>
@@ -56,6 +50,12 @@ I build full-stack web and mobile products. Over seven years I’ve led web team
 <h3>Agent harnesses</h3>
 <p>An edited draft needs fresh approval. I’d bind the publish tool to the exact version the user signed off on.</p>
 <p><samp>Tool&nbsp;calls&nbsp;·&nbsp;Checkpoints&nbsp;·&nbsp;Evals</samp></p>
+</td>
+<!-- card:retrieval -->
+<td id="shelf-retrieval" width="264" valign="top">
+<h3>Agentic RAG</h3>
+<p>A real citation can still be stale. Filter by access and date, then score retrieval recall and answer grounding separately.</p>
+<p><samp>Hybrid&nbsp;retrieval&nbsp;·&nbsp;Reranking&nbsp;·&nbsp;RAG</samp></p>
 </td>
 <!-- skills-carousel:end -->
 </tr></tbody></table>
