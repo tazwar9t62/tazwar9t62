@@ -15,12 +15,6 @@ I build full-stack web and mobile products. Over seven years I’ve led web team
 
 <table tabindex="0" aria-label="Engineering skills, scroll horizontally or choose a topic above"><tbody><tr>
 <!-- skills-carousel:start -->
-<!-- card:delivery -->
-<td id="shelf-delivery" width="264" valign="top">
-<h3>Event delivery</h3>
-<p>A timeout can hide a successful post. I’d reconcile the result before sending the provider a second write.</p>
-<p><samp>Amazon&nbsp;SQS&nbsp;·&nbsp;EventBridge&nbsp;·&nbsp;Redis</samp></p>
-</td>
 <!-- card:data -->
 <td id="shelf-data" width="264" valign="top">
 <h3>API contracts</h3>
@@ -56,6 +50,12 @@ I build full-stack web and mobile products. Over seven years I’ve led web team
 <h3>Agentic RAG</h3>
 <p>A real citation can still be stale. Filter by access and date, then score retrieval recall and answer grounding separately.</p>
 <p><samp>Hybrid&nbsp;retrieval&nbsp;·&nbsp;Reranking&nbsp;·&nbsp;RAG</samp></p>
+</td>
+<!-- card:delivery -->
+<td id="shelf-delivery" width="264" valign="top">
+<h3>Event delivery</h3>
+<p>A timeout can hide a successful post. I’d reconcile the result before sending the provider a second write.</p>
+<p><samp>Amazon&nbsp;SQS&nbsp;·&nbsp;EventBridge&nbsp;·&nbsp;Redis</samp></p>
 </td>
 <!-- skills-carousel:end -->
 </tr></tbody></table>
