@@ -15,18 +15,6 @@ I build full-stack web and mobile products. Over seven years I’ve led web team
 
 <table tabindex="0" aria-label="Engineering skills, scroll horizontally or choose a topic above"><tbody><tr>
 <!-- skills-carousel:start -->
-<!-- card:data -->
-<td id="shelf-data" width="264" valign="top">
-<h3>API contracts</h3>
-<p>A station ID can exist and still be wrong for the selected location. I test that relationship at the API boundary.</p>
-<p><samp>FastAPI&nbsp;·&nbsp;Pydantic&nbsp;·&nbsp;PostgreSQL</samp></p>
-</td>
-<!-- card:web -->
-<td id="shelf-web" width="264" valign="top">
-<h3>Web architecture</h3>
-<p>On bilingual sites, the rendered copy, canonical URL and sitemap entry should agree on which page you’re reading.</p>
-<p><samp>Next.js&nbsp;·&nbsp;TypeScript&nbsp;·&nbsp;Playwright</samp></p>
-</td>
 <!-- card:mobile -->
 <td id="shelf-mobile" width="264" valign="top">
 <h3>Mobile releases</h3>
@@ -56,6 +44,18 @@ I build full-stack web and mobile products. Over seven years I’ve led web team
 <h3>Event delivery</h3>
 <p>A timeout can hide a successful post. I’d reconcile the result before sending the provider a second write.</p>
 <p><samp>Amazon&nbsp;SQS&nbsp;·&nbsp;EventBridge&nbsp;·&nbsp;Redis</samp></p>
+</td>
+<!-- card:data -->
+<td id="shelf-data" width="264" valign="top">
+<h3>API contracts</h3>
+<p>A station ID can exist and still be wrong for the selected location. I test that relationship at the API boundary.</p>
+<p><samp>FastAPI&nbsp;·&nbsp;Pydantic&nbsp;·&nbsp;PostgreSQL</samp></p>
+</td>
+<!-- card:web -->
+<td id="shelf-web" width="264" valign="top">
+<h3>Web architecture</h3>
+<p>On bilingual sites, the rendered copy, canonical URL and sitemap entry should agree on which page you’re reading.</p>
+<p><samp>Next.js&nbsp;·&nbsp;TypeScript&nbsp;·&nbsp;Playwright</samp></p>
 </td>
 <!-- skills-carousel:end -->
 </tr></tbody></table>
