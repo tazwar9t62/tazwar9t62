@@ -15,12 +15,6 @@ I build full-stack web and mobile products. Over seven years I’ve led web team
 
 <table tabindex="0" aria-label="Engineering skills, scroll horizontally or choose a topic above"><tbody><tr>
 <!-- skills-carousel:start -->
-<!-- card:mobile -->
-<td id="shelf-mobile" width="264" valign="top">
-<h3>Mobile releases</h3>
-<p>The backend can ship today. Last month’s app still needs its fields. I’d replay the old client’s queries before removing one.</p>
-<p><samp>React&nbsp;Native&nbsp;·&nbsp;GraphQL&nbsp;·&nbsp;fastlane</samp></p>
-</td>
 <!-- card:operations -->
 <td id="shelf-operations" width="264" valign="top">
 <h3>Observability</h3>
@@ -56,6 +50,12 @@ I build full-stack web and mobile products. Over seven years I’ve led web team
 <h3>Web architecture</h3>
 <p>On bilingual sites, the rendered copy, canonical URL and sitemap entry should agree on which page you’re reading.</p>
 <p><samp>Next.js&nbsp;·&nbsp;TypeScript&nbsp;·&nbsp;Playwright</samp></p>
+</td>
+<!-- card:mobile -->
+<td id="shelf-mobile" width="264" valign="top">
+<h3>Mobile releases</h3>
+<p>The backend can ship today. Last month’s app still needs its fields. I’d replay the old client’s queries before removing one.</p>
+<p><samp>React&nbsp;Native&nbsp;·&nbsp;GraphQL&nbsp;·&nbsp;fastlane</samp></p>
 </td>
 <!-- skills-carousel:end -->
 </tr></tbody></table>
