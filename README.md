@@ -15,12 +15,6 @@ I build full-stack web and mobile products. Over seven years I’ve led web team
 
 <table tabindex="0" aria-label="Engineering skills, scroll horizontally or choose a topic above"><tbody><tr>
 <!-- skills-carousel:start -->
-<!-- card:agents -->
-<td id="shelf-agents" width="264" valign="top">
-<h3>Agent harnesses</h3>
-<p>An edited draft needs fresh approval. I’d bind the publish tool to the exact version the user signed off on.</p>
-<p><samp>Tool&nbsp;calls&nbsp;·&nbsp;Checkpoints&nbsp;·&nbsp;Evals</samp></p>
-</td>
 <!-- card:retrieval -->
 <td id="shelf-retrieval" width="264" valign="top">
 <h3>Agentic RAG</h3>
@@ -56,6 +50,12 @@ I build full-stack web and mobile products. Over seven years I’ve led web team
 <h3>Observability</h3>
 <p>A green job tells me the worker finished. To find a missing reminder, I follow its ID through to the email provider’s receipt.</p>
 <p><samp>Grafana&nbsp;·&nbsp;Cloudflare&nbsp;logs&nbsp;·&nbsp;Resend</samp></p>
+</td>
+<!-- card:agents -->
+<td id="shelf-agents" width="264" valign="top">
+<h3>Agent harnesses</h3>
+<p>An edited draft needs fresh approval. I’d bind the publish tool to the exact version the user signed off on.</p>
+<p><samp>Tool&nbsp;calls&nbsp;·&nbsp;Checkpoints&nbsp;·&nbsp;Evals</samp></p>
 </td>
 <!-- skills-carousel:end -->
 </tr></tbody></table>
