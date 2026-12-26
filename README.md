@@ -15,12 +15,6 @@ I build full-stack web and mobile products. Over seven years I’ve led web team
 
 <table tabindex="0" aria-label="Engineering skills, scroll horizontally or choose a topic above"><tbody><tr>
 <!-- skills-carousel:start -->
-<!-- card:operations -->
-<td id="shelf-operations" width="264" valign="top">
-<h3>Observability</h3>
-<p>A green job tells me the worker finished. To find a missing reminder, I follow its ID through to the email provider’s receipt.</p>
-<p><samp>Grafana&nbsp;·&nbsp;Cloudflare&nbsp;logs&nbsp;·&nbsp;Resend</samp></p>
-</td>
 <!-- card:agents -->
 <td id="shelf-agents" width="264" valign="top">
 <h3>Agent harnesses</h3>
@@ -56,6 +50,12 @@ I build full-stack web and mobile products. Over seven years I’ve led web team
 <h3>Mobile releases</h3>
 <p>The backend can ship today. Last month’s app still needs its fields. I’d replay the old client’s queries before removing one.</p>
 <p><samp>React&nbsp;Native&nbsp;·&nbsp;GraphQL&nbsp;·&nbsp;fastlane</samp></p>
+</td>
+<!-- card:operations -->
+<td id="shelf-operations" width="264" valign="top">
+<h3>Observability</h3>
+<p>A green job tells me the worker finished. To find a missing reminder, I follow its ID through to the email provider’s receipt.</p>
+<p><samp>Grafana&nbsp;·&nbsp;Cloudflare&nbsp;logs&nbsp;·&nbsp;Resend</samp></p>
 </td>
 <!-- skills-carousel:end -->
 </tr></tbody></table>
